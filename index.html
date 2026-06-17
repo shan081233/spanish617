@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>西班牙語單字遊戲</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6ff;
+    text-align: center;
+    padding: 40px;
+}
+
+.container {
+    background: white;
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #333;
+}
+
+.word {
+    font-size: 28px;
+    margin: 20px 0;
+    color: #1a73e8;
+}
+
+.btn {
+    display: block;
+    margin: 10px auto;
+    padding: 12px;
+    width: 80%;
+    border: none;
+    border-radius: 10px;
+    background: #e8f0fe;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #d2e3fc;
+}
+
+.score {
+    margin-top: 20px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>西班牙語單字遊戲</h1>
+
+    <div class="word" id="word">載入中...</div>
+
+    <div id="options"></div>
+
+    <div class="score">
+        分數：<span id="score">0</span>
+    </div>
+</div>
+
+<script>
+const vocab = [
+    { zh: "蘋果", es: "manzana" },
+    { zh: "香蕉", es: "plátano" },
+    { zh: "水", es: "agua" },
+    { zh: "書", es: "libro" },
+    { zh: "貓", es: "gato" },
+    { zh: "狗", es: "perro" }
+];
+
+let score = 0;
+let current = {};
+
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+function newQuestion() {
+    current = vocab[Math.floor(Math.random() * vocab.length)];
+    document.getElementById("word").innerText = current.zh;
+
+    let options = [current.es];
+
+    while (options.length < 4) {
+        let random = vocab[Math.floor(Math.random() * vocab.length)].es;
+        if (!options.includes(random)) options.push(random);
+    }
+
+    options = shuffle(options);
+
+    const container = document.getElementById("options");
+    container.innerHTML = "";
+
+    options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.innerText = opt;
+
+        btn.onclick = () => {
+            if (opt === current.es) {
+                score++;
+                alert("答對了！");
+            } else {
+                alert("錯了，正確答案是：" + current.es);
+            }
+            document.getElementById("score").innerText = score;
+            newQuestion();
+        };
+
+        container.appendChild(btn);
+    });
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>
